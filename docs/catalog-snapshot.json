@@ -1,0 +1,526 @@
+{
+  "standalone": {
+    "standalone": [
+      {
+        "name": "EARNAPP",
+        "app_details": {
+          "official_name": "EarnApp",
+          "official_url": "https://earnapp.com/",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": false
+          },
+          "tos_url": "https://earnapp.com/user-agreement",
+          "last_verified": "2026-12-05",
+          "earnings": {
+            "model": "Usage-qualified hourly rate",
+            "rates_usd_per_hour_max": {
+              "usa": 0.0138,
+              "other_regions": 0.0069
+            }
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://earnapp.com/i/3zulx7k"
+          }
+        ]
+      },
+      {
+        "name": "PAWNSAPP",
+        "app_details": {
+          "official_name": "Pawns.app (surveys and games)",
+          "official_url": "https://pawns.app/",
+          "status": "standalone"
+        }
+      }
+    ]
+  },
+  "community": {
+    "supported": [],
+    "newcomers": [],
+    "deprecated": [
+      {
+        "name": "DAWN",
+        "app_details": {
+          "official_name": "Dawn Internet",
+          "official_url": "https://dawninternet.com",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://dawninternet.com?code=xo23vynw"
+          }
+        ]
+      },
+      {
+        "name": "GAGANODE",
+        "app_details": {
+          "official_name": "GaGaNode",
+          "official_url": "https://www.gaganode.com",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "GaGa token (crypto)"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        }
+      },
+      {
+        "name": "GRADIENT",
+        "app_details": {
+          "official_name": "Gradient",
+          "official_url": "https://gradient.network",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "partial"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://app.gradient.network/signup?code=9WOBKP"
+          }
+        ]
+      },
+      {
+        "name": "GRASS",
+        "app_details": {
+          "official_name": "Grass (Wynd Network)",
+          "official_url": "https://www.grass.io/",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": false
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "GRASS token (crypto)"
+            ],
+            "avg_monthly_residential_usd": "unknown (token-based)"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://app.grass.io/register?referralCode=qyvJmxgNUhcLo2f"
+          }
+        ]
+      },
+      {
+        "name": "PEER2PROFIT",
+        "app_details": {
+          "official_name": "Peer2Profit",
+          "official_url": "https://peer2profit.app",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": "N/A",
+            "datacenter": "N/A"
+          },
+          "device_limits": {
+            "max_devices_per_account": "N/A",
+            "max_devices_per_ip": "N/A"
+          },
+          "earnings": {
+            "payout_methods": [],
+            "avg_monthly_residential_usd": "N/A"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://t.me/peer2profit_app_bot?start=165849012262da8d0aa13c8"
+          }
+        ]
+      },
+      {
+        "name": "SPEEDSHARE",
+        "app_details": {
+          "official_name": "SpeedShare",
+          "official_url": "https://speedshare.app/",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": "N/A",
+            "datacenter": "N/A"
+          },
+          "device_limits": {
+            "max_devices_per_account": "N/A",
+            "max_devices_per_ip": "N/A"
+          },
+          "earnings": {
+            "payout_methods": [],
+            "avg_monthly_residential_usd": "N/A"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://speedshare.app/?ref=mindlessnerd"
+          }
+        ]
+      },
+      {
+        "name": "SPIDE",
+        "app_details": {
+          "official_name": "Spide Network",
+          "official_url": "https://spide.network",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": false
+          },
+          "device_limits": {
+            "max_devices_per_account": "unlimited",
+            "max_devices_per_ip": 1
+          },
+          "earnings": {
+            "payout_methods": [
+              "PayPal",
+              "BTC"
+            ],
+            "avg_monthly_residential_usd": "unknown (early stage)"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://spide.network/register.html?206a39"
+          }
+        ]
+      },
+      {
+        "name": "TENEO",
+        "app_details": {
+          "official_name": "Teneo Protocol",
+          "official_url": "https://teneo-protocol.ai/",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://dashboard.teneo.pro/?code=qPgLn"
+          }
+        ]
+      },
+      {
+        "name": "WIPTER",
+        "app_details": {
+          "official_name": "Wipter",
+          "official_url": "https://wipter.com",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": true
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://wipter.com/signup?ref=money4band"
+          }
+        ]
+      },
+      {
+        "name": "WIZARDGAIN",
+        "app_details": {
+          "official_name": "WizardGain",
+          "official_url": "https://wizardgain.com",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": true
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": 1
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://wizardgain.com"
+          }
+        ]
+      }
+    ]
+  },
+  "openpassivehub": {
+    "supported": [],
+    "newcomers": [
+      {
+        "name": "BYTEBENEFIT",
+        "app_details": {
+          "official_name": "ByteBenefit",
+          "official_url": "https://bytebenefit.io",
+          "status": "active",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://bytebenefit.io/invited?ref=FrrXA1"
+          }
+        ]
+      },
+      {
+        "name": "BYTELIXIR",
+        "app_details": {
+          "official_name": "Bytelixir",
+          "official_url": "https://bytelixir.com",
+          "status": "active",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "crypto"
+            ],
+            "avg_monthly_residential_usd": "0.5-1"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://bytelixir.com"
+          }
+        ]
+      },
+      {
+        "name": "EBESUCHER",
+        "app_details": {
+          "official_name": "Ebesucher",
+          "official_url": "https://www.ebesucher.com",
+          "status": "active",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "PayPal",
+              "bank transfer"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://www.ebesucher.com/?ref=mindlessnerds"
+          }
+        ]
+      },
+      {
+        "name": "PASSIVEAPP",
+        "app_details": {
+          "official_name": "PassiveApp",
+          "official_url": "https://www.passiveapp.com/",
+          "status": "active",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "PayPal",
+              "crypto",
+              "gift cards"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://www.passiveapp.com/"
+          }
+        ]
+      },
+      {
+        "name": "SALAD",
+        "app_details": {
+          "official_name": "Salad",
+          "official_url": "https://salad.com",
+          "status": "active",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": false
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "PayPal",
+              "crypto rewards",
+              "prepaid cards",
+              "gift cards"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://salad.com"
+          }
+        ]
+      },
+      {
+        "name": "UPROCK",
+        "app_details": {
+          "official_name": "UpRock",
+          "official_url": "https://uprock.com",
+          "status": "active",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        },
+        "referrals": [
+          {
+            "url": "https://uprock.com"
+          }
+        ]
+      }
+    ],
+    "deprecated": [
+      {
+        "name": "ADNADE",
+        "app_details": {
+          "official_name": "Adnade",
+          "official_url": "https://adnade.com",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        }
+      },
+      {
+        "name": "EARNCC",
+        "app_details": {
+          "official_name": "Earn.cc",
+          "official_url": "https://earn.cc",
+          "status": "deprecated",
+          "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented"
+          },
+          "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented"
+          },
+          "earnings": {
+            "payout_methods": [
+              "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown"
+          }
+        }
+      }
+    ]
+  }
+}

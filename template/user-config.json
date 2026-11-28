@@ -1,0 +1,132 @@
+{
+  "user": {
+    "Nickname": "yourNickname",
+    "email": "your@mail.com"
+  },
+  "device_info": {
+    "device_name": "yourDeviceName",
+    "os_type": "Linux",
+    "detected_architecture": "amd64",
+    "detected_docker_arch": "amd64"
+  },
+  "apps": {},
+  "settings": {
+    "setup_completed": false,
+    "resource_profile": "standard",
+    "dns_mode": "default",
+    "dns_servers": [],
+    "enforce_install_limits": true,
+    "picked_referrals": {}
+  },
+  "m4b_dashboard": {
+    "enabled": true,
+    "port": 8088
+  },
+  "watchtower": {
+    "enabled": true,
+    "enable_labels": true
+  },
+  "proxies": {
+    "enabled": false,
+    "url": "",
+    "url_example": "protocol://username:password@ip:port"
+  },
+  "notifications": {
+    "enabled": false,
+    "url": "",
+    "url_example": "yourApp:yourToken@yourWebHook",
+    "events": {
+      "stack_start": true,
+      "stack_stop": true,
+      "stack_error": true,
+      "update_available": true
+    }
+  },
+  "compose_config_common": {
+    "network": {
+      "driver": "${NETWORK_DRIVER}",
+      "subnet": "${NETWORK_SUBNET}",
+      "netmask": "${NETWORK_NETMASK}"
+    },
+    "proxy_service": {
+      "container_name": "${DEVICE_NAME}_tun2socks",
+      "hostname": "${DEVICE_NAME}_tun2socks",
+      "image": "xjasonlyu/tun2socks:v2.6.0",
+      "environment": [
+        "LOGLEVEL=info",
+        "PROXY=${STACK_PROXY_URL}",
+        "EXTRA_COMMANDS=ip rule add iif lo ipproto udp dport 53 lookup main;"
+      ],
+      "labels": [
+        "com.centurylinklabs.watchtower.enable=true",
+        "com.centurylinklabs.watchtower.scope=${M4B_WATCHTOWER_SCOPE}"
+      ],
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "privileged": true,
+      "network_mode": "bridge",
+      "ports": [],
+      "volumes": [
+        "/dev/net/tun:/dev/net/tun"
+      ],
+      "restart": "always",
+      "cpus": "${APP_CPU_LIMIT_BIG}",
+      "mem_reservation": "${APP_MEM_RESERV_BIG}",
+      "mem_limit": "${APP_MEM_LIMIT_BIG}"
+    },
+    "watchtower_service": {
+      "proxy_disabled": {
+        "container_name": "${DEVICE_NAME}_watchtower",
+        "hostname": "${DEVICE_NAME}_watchtower",
+        "image": "nickfedor/watchtower:1",
+        "environment": [
+          "WATCHTOWER_LABEL_ENABLE=${M4B_WATCHTOWER_LABELS}",
+          "WATCHTOWER_SCOPE=${M4B_WATCHTOWER_SCOPE}",
+          "WATCHTOWER_POLL_INTERVAL=14400",
+          "WATCHTOWER_ROLLING_RESTART=true",
+          "WATCHTOWER_NO_STARTUP_MESSAGE=false",
+          "WATCHTOWER_CLEANUP=true",
+          "WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL}"
+        ],
+        "labels": [
+          "com.centurylinklabs.watchtower.enable=true",
+          "com.centurylinklabs.watchtower.scope=${M4B_WATCHTOWER_SCOPE}"
+        ],
+        "volumes": [
+          "/var/run/docker.sock:/var/run/docker.sock"
+        ],
+        "restart": "always",
+        "cpus": "${APP_CPU_LIMIT_MEDIUM}",
+        "mem_reservation": "${APP_MEM_RESERV_MEDIUM}",
+        "mem_limit": "${APP_MEM_LIMIT_MEDIUM}"
+      },
+      "proxy_enabled": {
+        "container_name": "${DEVICE_NAME}_watchtower",
+        "hostname": "${DEVICE_NAME}_watchtower",
+        "image": "nickfedor/watchtower:1",
+        "environment": [
+          "WATCHTOWER_LABEL_ENABLE=${M4B_WATCHTOWER_LABELS}",
+          "WATCHTOWER_SCOPE=${M4B_WATCHTOWER_SCOPE}",
+          "WATCHTOWER_POLL_INTERVAL=14400",
+          "WATCHTOWER_ROLLING_RESTART=false",
+          "WATCHTOWER_NO_STARTUP_MESSAGE=false",
+          "WATCHTOWER_CLEANUP=true",
+          "WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL}"
+        ],
+        "labels": [
+          "com.centurylinklabs.watchtower.enable=true",
+          "com.centurylinklabs.watchtower.scope=${M4B_WATCHTOWER_SCOPE}"
+        ],
+        "volumes": [
+          "/var/run/docker.sock:/var/run/docker.sock"
+        ],
+        "restart": "always",
+        "cpus": "${APP_CPU_LIMIT_MEDIUM}",
+        "mem_reservation": "${APP_MEM_RESERV_MEDIUM}",
+        "mem_limit": "${APP_MEM_LIMIT_MEDIUM}"
+      }
+    }
+  },
+  "resource_limits": {}
+}

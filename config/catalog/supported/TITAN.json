@@ -1,0 +1,112 @@
+{
+    "name": "TITAN",
+    "dashboard": "https://test1.titannet.io",
+    "compose_config": {
+        "container_name": "${DEVICE_NAME}_titan",
+        "hostname": "${DEVICE_NAME}_titan",
+        "image": "nezha123/titan-edge:latest",
+        "labels": [
+            "com.centurylinklabs.watchtower.enable=true",
+            "com.centurylinklabs.watchtower.scope=${M4B_WATCHTOWER_SCOPE}"
+        ],
+        "volumes": [
+            ".data/.titanedge:/root/.titanedge"
+        ],
+        "restart": "always",
+        "cpus": "${APP_CPU_LIMIT_MEDIUM}",
+        "mem_reservation": "${APP_MEM_RESERV_MEDIUM}",
+        "mem_limit": "${APP_MEM_LIMIT_MEDIUM}",
+        "logging": {
+            "driver": "json-file",
+            "options": {
+                "max-size": "10m",
+                "max-file": "3"
+            }
+        },
+        "healthcheck": {
+            "test": [
+                "CMD-SHELL",
+                "pgrep -f titan || exit 1"
+            ],
+            "interval": "120s",
+            "timeout": "10s",
+            "retries": 3,
+            "start_period": "60s"
+        }
+    },
+    "compose_config_proxy": {
+        "network_mode": "service:proxy",
+        "hostname": null
+    },
+    "flags": {
+        "manual": {
+            "instructions": "After starting the stack, run from its directory: docker run --rm -v \"./.data/.titanedge:/root/.titanedge\" nezha123/titan-edge:latest bind --hash=YOUR_HASH https://api-test1.container1.titannet.io/api/v2/device/binding. Replace YOUR_HASH with the identity hash from your Titan account. Keep .data/.titanedge to preserve the node identity."
+        }
+    },
+    "install_limit": -1,
+    "app_details": {
+        "official_name": "Titan Network",
+        "publisher": "Titan Network",
+        "official_url": "https://titannet.io",
+        "tos_url": "undocumented",
+        "status": "active",
+        "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented",
+            "max_ips_per_account": "undocumented"
+        },
+        "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented",
+            "vps": "undocumented",
+            "vpn": "undocumented",
+            "proxy": "undocumented",
+            "proxy_source": "https://titannet.gitbook.io/titan-network-en/resource-network-test/operate-nodes/l2-edge-node/installation-and-earnings/operation-on-docker",
+            "proxy_notes": "Titan documents Docker and NAT behavior for this Edge image. The Docker guide does not establish upstream proxy permission.",
+            "proxy_reviewed": "2026-12-05",
+            "mobile": "undocumented",
+            "adjacent_ips_accepted": "undocumented",
+            "adjacent_ips_max": "undocumented",
+            "ipv6": "undocumented",
+            "geo_restrictions": "none known",
+            "quality_notes": "Edge compute network."
+        },
+        "docker": {
+            "image_official": true,
+            "image_maintained": "undocumented",
+            "last_update": "2024-08",
+            "platforms": [
+                "linux/amd64"
+            ]
+        },
+        "earnings": {
+            "model": "Legacy Cassini L2 testnet: uptime, storage and bandwidth",
+            "min_payout": "undocumented",
+            "payout_methods": [
+                "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown",
+            "avg_monthly_datacenter_usd": "unknown"
+        },
+        "confidence": "low",
+        "sources": [
+            "https://www.titannet.io/earn/application",
+            "https://hub.docker.com/r/nezha123/titan-edge",
+            "https://hub.docker.com/r/nezha123/titan-edge/tags",
+            "https://titannet.gitbook.io/titan-network-en/resource-network-test/operate-nodes/l2-edge-node/reward-rules"
+        ],
+        "last_verified": "2026-12-05"
+    },
+    "referrals": [
+        {
+            "url": "https://titannet.io",
+            "contributor": "MRColorR"
+        }
+    ],
+    "user_config_template": {
+        "enabled": false,
+        "hash": "yourTITANHash"
+    },
+    "profile": "universal",
+    "additional_details": "This catalog entry still uses the legacy Cassini Edge image and test1 dashboard. Current enrollment and payouts for this image are unverified."
+}

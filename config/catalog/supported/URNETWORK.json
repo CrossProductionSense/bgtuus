@@ -1,0 +1,134 @@
+{
+    "name": "URNETWORK",
+    "dashboard": "https://ur.io/app",
+    "compose_config": {
+        "container_name": "${DEVICE_NAME}_urnetwork",
+        "hostname": "${DEVICE_NAME}_urnetwork",
+        "image": "bringyour/community-provider:g4-latest",
+        "entrypoint": [
+            "/bin/sh",
+            "-ec",
+            "state=\"$$HOME/.urnetwork\"; if [ ! -d \"$$state\" ]; then mkdir -p \"$$HOME\"; stage=$$(mktemp -d \"$$HOME/.migration.XXXXXX\"); trap 'rm -rf -- \"$$stage\"' EXIT; cp -R /mnt/urnetwork-legacy/. \"$$stage/\"; chmod -R go-rwx \"$$stage\"; chmod 700 \"$$stage\"; mv -T \"$$stage\" \"$$state\"; fi; exec /usr/local/sbin/bringyour-provider \"$$@\"",
+            "--"
+        ],
+        "command": ["provide"],
+        "environment": ["HOME=/root/.urnetwork/m4b"],
+        "labels": [
+            "com.centurylinklabs.watchtower.enable=true",
+            "com.centurylinklabs.watchtower.scope=${M4B_WATCHTOWER_SCOPE}"
+        ],
+        "volumes": [
+            {
+                "type": "volume",
+                "source": "urnetwork-state",
+                "target": "/root/.urnetwork"
+            },
+            {
+                "type": "bind",
+                "source": "./.data/.urnetwork",
+                "target": "/mnt/urnetwork-legacy",
+                "read_only": true
+            }
+        ],
+        "restart": "always",
+        "cpus": "${APP_CPU_LIMIT_MEDIUM}",
+        "mem_reservation": "${APP_MEM_RESERV_MEDIUM}",
+        "mem_limit": "${APP_MEM_LIMIT_MEDIUM}",
+        "logging": {
+            "driver": "json-file",
+            "options": {
+                "max-size": "10m",
+                "max-file": "3"
+            }
+        },
+        "healthcheck": {
+            "test": [
+                "CMD",
+                "/usr/local/sbin/bringyour-provider",
+                "status"
+            ],
+            "interval": "120s",
+            "timeout": "10s",
+            "retries": 3,
+            "start_period": "60s"
+        }
+    },
+    "compose_config_proxy": {
+        "network_mode": "service:proxy",
+        "hostname": null
+    },
+    "flags": {
+        "manual": {
+            "instructions": "1. Sign in to URnetwork and open https://ur.io/app/account/settings.\n   Account > Settings > Account Tools > Create auth code\n   Leave Settings open. The code works once and expires after five minutes.\n2. If the URnetwork container does not exist yet, finish Money4Band setup and start the stack once. This creates the container and its state volume. The sign-in message is expected on first start.\n3. Run the command below in PowerShell or a POSIX shell using the URnetwork container name. When the provider prompts for the code, click Create auth code and paste it into the terminal. The command reuses the container's network and state.\n   docker run --rm -it --network \"$(docker inspect --format '{{.HostConfig.NetworkMode}}' \"{container}\")\" --volumes-from \"{container}\" -e HOME=/root/.urnetwork/m4b bringyour/community-provider:g4-latest setup --no-service\n4. For a connectivity test, press Enter to skip the payout address. You can configure a wallet later in the provider CLI.\n5. After setup exits, restart only the URnetwork container and check its sign-in and connection status.\n   docker restart \"{container}\"\n   docker exec \"{container}\" /usr/local/sbin/bringyour-provider status\n\nInbound TCP port 443 is required only for the Extender role. The standard provider can connect without publishing an inbound port."
+        }
+    },
+    "install_limit": -1,
+    "app_details": {
+        "official_name": "URnetwork",
+        "publisher": "BringYour Inc.",
+        "official_url": "https://ur.io",
+        "tos_url": "https://ur.io/terms",
+        "status": "active",
+        "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented",
+            "max_ips_per_account": "undocumented"
+        },
+        "ip_policy": {
+            "residential": true,
+            "datacenter": "undocumented",
+            "vps": "undocumented",
+            "vpn": "undocumented",
+            "proxy": "undocumented",
+            "proxy_source": "https://urnetwork-docs.vercel.app/getting-started/providing/provider-linux#proxy-configuration-optional",
+            "proxy_notes": "URnetwork documents SOCKS5 through its own provider configuration. Permission for the Money4Band stack tunnel remains unverified.",
+            "proxy_reviewed": "2026-12-05",
+            "mobile": "undocumented",
+            "adjacent_ips_accepted": "undocumented",
+            "adjacent_ips_max": "undocumented",
+            "ipv6": "undocumented",
+            "geo_restrictions": "none known",
+            "quality_notes": "The community provider supports its own SOCKS5 configuration. Check current reward eligibility before using it."
+        },
+        "docker": {
+            "image_official": true,
+            "image_maintained": true,
+            "last_update": "2026-12",
+            "platforms": [
+                "linux/arm64",
+                "linux/amd64"
+            ]
+        },
+        "earnings": {
+            "model": "Metered public bandwidth (UR protocol)",
+            "min_payout": "undocumented",
+            "payout_methods": [
+                "undocumented"
+            ],
+            "avg_monthly_residential_usd": "unknown",
+            "avg_monthly_datacenter_usd": "unknown"
+        },
+        "confidence": "low",
+        "sources": [
+            "https://hub.docker.com/r/bringyour/community-provider",
+            "https://ur.io",
+            "https://ur.io/docs",
+            "https://ur.io/docs/integrate-provider",
+            "https://hub.docker.com/r/bringyour/community-provider/tags",
+            "https://ur.io/docs/overview"
+        ],
+        "last_verified": "2026-12-05"
+    },
+    "referrals": [
+        {
+            "url": "https://ur.io/c?bonus=YDATQM",
+            "code": "YDATQM",
+            "contributor": "MRColorR"
+        }
+    ],
+    "user_config_template": {
+        "enabled": false
+    },
+    "profile": "universal",
+    "additional_details": "Referral code: YDATQM. Both parties receive 3 GiB/day of data allowance, up to 20 referrals."
+}

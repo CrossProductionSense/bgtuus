@@ -1,0 +1,116 @@
+{
+    "name": "TRAFFMONETIZER",
+    "dashboard": "https://app.traffmonetizer.io/",
+    "compose_config": {
+        "container_name": "${DEVICE_NAME}_traffmonetizer",
+        "hostname": "${DEVICE_NAME}_traffmonetizer",
+        "image": "traffmonetizer/cli_v2:latest",
+        "environment": [
+            "HOME=/var/lib/tm"
+        ],
+        "labels": [
+            "com.centurylinklabs.watchtower.enable=true",
+            "com.centurylinklabs.watchtower.scope=${M4B_WATCHTOWER_SCOPE}"
+        ],
+        "command": [
+            "--token",
+            "${TRAFFMONETIZER_TOKEN}",
+            "--device-name",
+            "${DEVICE_NAME}",
+            "start",
+            "accept"
+        ],
+        "restart": "always",
+        "cpus": "${APP_CPU_LIMIT_LITTLE}",
+        "mem_reservation": "${APP_MEM_RESERV_LITTLE}",
+        "mem_limit": "${APP_MEM_LIMIT_LITTLE}",
+        "logging": {
+            "driver": "json-file",
+            "options": {
+                "max-size": "10m",
+                "max-file": "3"
+            }
+        },
+        "healthcheck": {
+            "disable": true
+        },
+        "volumes": [
+            ".data/.traffmonetizer:/var/lib/tm"
+        ]
+    },
+    "compose_config_proxy": {
+        "network_mode": "service:proxy",
+        "hostname": null
+    },
+    "flags": {
+        "token": {}
+    },
+    "install_limit": -1,
+    "app_details": {
+        "official_name": "TraffMonetizer",
+        "publisher": "TraffMonetizer",
+        "official_url": "https://traffmonetizer.io",
+        "tos_url": "https://traffmonetizer.io/terms-of-service/",
+        "status": "active",
+        "device_limits": {
+            "max_devices_per_account": "undocumented",
+            "max_devices_per_ip": "undocumented",
+            "max_ips_per_account": "undocumented",
+            "notes": "Devices on the same public IP share the available traffic."
+        },
+        "ip_policy": {
+            "residential": true,
+            "datacenter": false,
+            "vps": false,
+            "vpn": false,
+            "proxy": false,
+            "proxy_source": "https://traffmonetizer.io/terms-of-service/",
+            "proxy_notes": "Traffmonetizer prohibits proxies and VPNs and requires an eligible residential IP.",
+            "proxy_reviewed": "2026-12-05",
+            "mobile": "undocumented",
+            "adjacent_ips_accepted": "undocumented",
+            "adjacent_ips_max": "undocumented",
+            "ipv6": "undocumented",
+            "geo_restrictions": "none known",
+            "quality_notes": "The provider requires a residential IP and prohibits servers, VPNs and proxies."
+        },
+        "docker": {
+            "image_official": true,
+            "image_maintained": true,
+            "last_update": "2026-11",
+            "platforms": [
+                "linux/amd64"
+            ]
+        },
+        "earnings": {
+            "model": "per-GB (credits)",
+            "min_payout": "$10 (wire transfer: $1,000)",
+            "payout_methods": [
+                "USDT (TRC20)",
+                "Wire transfer ($1,000 minimum)"
+            ],
+            "avg_monthly_residential_usd": "unknown",
+            "avg_monthly_datacenter_usd": "unknown"
+        },
+        "confidence": "medium",
+        "sources": [
+            "https://traffmonetizer.io/",
+            "https://traffmonetizer.io/terms-of-service/",
+            "https://hub.docker.com/r/traffmonetizer/cli_v2",
+            "https://hub.docker.com/r/traffmonetizer/cli_v2/tags"
+        ],
+        "last_verified": "2026-12-05"
+    },
+    "referrals": [
+        {
+            "url": "https://traffmonetizer.io/?aff=366499",
+            "contributor": "MRColorR"
+        }
+    ],
+    "user_config_template": {
+        "enabled": false,
+        "token": "yourTRAFFMONETIZERToken"
+    },
+    "profile": "residential",
+    "additional_details": "Keep .data/.traffmonetizer when recreating the container to preserve its device identity. Adding this storage to an existing stateless installation creates a new device identity."
+}
