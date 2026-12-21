@@ -61,7 +61,7 @@ pydantic-core==2.41.5
     # via pydantic
 python-dotenv==1.2.2
     # via uvicorn
-pywin32==311 ; sys_platform == 'win32'
+pywin32==312 ; sys_platform == 'win32'
     # via docker
 pyyaml==6.0.3
     # via
