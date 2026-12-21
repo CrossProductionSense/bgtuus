@@ -136,7 +136,7 @@ typing-inspection==0.4.5
     # via
     #   fastapi
     #   pydantic
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   docker
     #   requests
